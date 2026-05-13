@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonus Radar & 1WIN</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto:wght@400;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Темный фон космоса */
+            background-color: #050508;
+            color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            /* Скрываем всё, что выходит за пределы экрана, чтобы из-за звезд не появились полосы прокрутки */
+            overflow: hidden; 
+        }
+
+        /* Анимированный фон со звездами */
+        .stars {
+            position: fixed; /* Фиксируем, чтобы при прокрутке на телефоне фон не обрывался */
+            top: -50%; 
+            left: -50%; 
+            width: 200%; 
+            height: 200%;
+            background-image: 
+                radial-gradient(1px 1px at 10% 20%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 30% 60%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 50% 40%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 70% 80%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90% 30%, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 20% 80%, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 80% 10%, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            opacity: 0.5;
+            z-index: 0;
+            /* Запуск бесконечной анимации движения */
+            animation: starsMove 10s linear infinite;
+        }
+
+        /* Ключевые кадры для движения по диагонали */
+        @keyframes starsMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(250px, 250px); }
+        }
+
+        /* Контейнер карточек */
+        .container {
+            display: flex;
+            gap: 40px;
+            padding: 20px;
+            z-index: 1; /* Поверх звезд */
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 900px;
+            /* Чтобы на маленьких экранах можно было листать вниз, если карточки не влезают */
+            max-height: 100vh;
+            overflow-y: auto; 
+        }
+
+        /* Скрываем скроллбар внутри контейнера для красоты */
+        .container::-webkit-scrollbar { width: 0; }
+
+        /* Карточки */
+        .card {
+            background-color: #0d0d12;
+            border-radius: 12px;
+            width: 340px;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(124, 34, 230, 0.15); /* Фиолетовое свечение позади */
+            margin-bottom: 20px; /* Отступ для мобильных телефонов */
+        }
+
+        /* Внешнее фиолетовое свечение обводки */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            border-radius: 13px;
+            background: linear-gradient(180deg, rgba(138,43,226,0.3) 0%, rgba(0,0,0,0) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        /* Внутренний блок с текстом */
+        .card-content {
+            background-color: #141419;
+            border-radius: 12px;
+            padding: 20px;
+            flex-grow: 1;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-content p {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #dcdcdc;
+        }
+
+        /* Блок с промокодом */
+        .promo-box {
+            background-color: #1a1a20;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 12px;
+            float: left; /* Текст обтекает плашку */
+            margin-right: 15px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .promo-box:hover {
+            border-color: #7c22e6;
+            background-color: #201a2e;
+        }
+
+        .promo-label {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .promo-code {
+            display: block;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* Кнопки */
+        .play-btn {
+            background: linear-gradient(90deg, #7124e6 0%, #4667e6 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            width: 100%;
+            outline: none;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(90, 60, 230, 0.4);
+        }
+
+        .play-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(90, 60, 230, 0.4);
+        }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 768px) {
+            .container {
+                align-items: center;
+                padding: 40px 20px;
+            }
+            .card {
+                width: 100%;
+                max-width: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <main class="container">
+        <div class="card">
+            <h2 class="card-title">BONUS<br>RADAR</h2>
+            <div class="card-content">
+                <p>Bonus Radar is a unique Telegram bot that predicts bonus drops. It analyzes the game in real-time and tells you the exact probability of hitting a bonus, helping you maximize your winnings.</p>
+            </div>
+            <button class="play-btn" onclick="window.location.href='https://t.me/bonusradar1win_bot'">PLAY</button>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">1WIN</h2>
+            <div class="card-content clearfix">
+                <div class="promo-box" onclick="copyPromo()" title="Нажми, чтобы скопировать">
+                    <span class="promo-label">PROMO</span>
+                    <span class="promo-code" id="promoCode">SPINS600</span>
+                </div>
+                <p>1WIN — this is a universal gaming platform providing access to a vast selection of entertainment. Claim your maximum first deposit bonus and free spins by using this promo code when you register.</p>
+            </div>
+            <button class="play-btn" onclick="window.location.href='https://one-vv0010.life/?open=register&p=qwty'">PLAY</button>
+        </div>
+    </main>
+
+    <script>
+        // Скрипт для копирования промокода по клику
+        function copyPromo() {
+            const promoCode = document.getElementById('promoCode').innerText;
+            navigator.clipboard.writeText(promoCode).then(() => {
+                // Создаем красивое уведомление 
+                const notification = document.createElement('div');
+                notification.innerText = 'Промокод скопирован!';
+                notification.style.position = 'fixed';
+                notification.style.bottom = '30px';
+                notification.style.left = '50%';
+                notification.style.transform = 'translateX(-50%)';
+                notification.style.background = '#7124e6';
+                notification.style.color = '#fff';
+                notification.style.padding = '10px 20px';
+                notification.style.borderRadius = '8px';
+                notification.style.fontFamily = 'Roboto, sans-serif';
+                notification.style.zIndex = '1000';
+                notification.style.transition = 'opacity 0.5s ease';
+                notification.style.boxShadow = '0 5px 15px rgba(0,0,0,0.5)';
+                
+                document.body.appendChild(notification);
+
+                // Плавно скрываем уведомление через 2 секунды
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 500);
+                }, 2000);
+            }).catch(err => {
+                console.error('Ошибка при копировании: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
